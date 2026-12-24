@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#123b70">
+  <title>SIS-DAYA SUSILA | Sistem Informasi Sekolah</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <div id="loginView" class="login-shell">
+    <section class="login-brand">
+      <div class="brand-mark">DS</div>
+      <p class="eyebrow">SISTEM INFORMASI SEKOLAH</p>
+      <h1>SD DAYA SUSILA</h1>
+      <p class="muted light">Berpikir Global, Bertindak Bermakna</p>
+      <div class="login-illustration">✦</div>
+      <small>Platform administrasi dan layanan pendidikan terpadu</small>
+    </section>
+    <section class="login-panel">
+      <div class="login-card">
+        <div class="mobile-brand">SD DAYA SUSILA</div>
+        <p class="eyebrow blue">SELAMAT DATANG</p>
+        <h2>Masuk ke Sistem</h2>
+        <p class="muted">Gunakan akun sekolah yang telah diberikan administrator.</p>
+        <form id="loginForm">
+          <label for="username">Nama pengguna</label>
+          <input id="username" name="username" autocomplete="username" required placeholder="Masukkan nama pengguna">
+          <label for="password">Kata sandi</label>
+          <input id="password" name="password" type="password" autocomplete="current-password" required placeholder="Masukkan kata sandi">
+          <button class="btn primary full" type="submit" id="loginButton">Masuk</button>
+          <p id="loginMessage" class="message" role="status"></p>
+        </form>
+        <div class="login-foot">© 2026 SD Daya Susila</div>
+      </div>
+    </section>
+  </div>
+
+  <div id="appView" class="app hidden">
+    <aside class="sidebar" id="sidebar">
+      <div class="side-brand">
+        <div class="brand-mark small">DS</div>
+        <div><strong>SD DAYA SUSILA</strong><small>Sistem Informasi Sekolah</small></div>
+      </div>
+      <div class="profile-mini">
+        <div class="avatar" id="userInitial">A</div>
+        <div><strong id="sideUser">Administrator</strong><small id="sideRole">Administrator</small></div>
+      </div>
+      <nav class="nav">
+        <span class="nav-label">MENU UTAMA</span>
+        <button class="nav-item active" data-page="dashboard"><span>▦</span> Dashboard</button>
+        <span class="nav-label">MANAJEMEN SEKOLAH</span>
+        <button class="nav-item" data-page="siswa" data-roles="SUPER_ADMIN,KEPALA_SEKOLAH,OPERATOR,GURU"><span>♙</span> Data Siswa</button>
+        <button class="nav-item" data-page="guru" data-roles="SUPER_ADMIN,KEPALA_SEKOLAH,OPERATOR"><span>♧</span> Data Guru & Staf</button>
+        <button class="nav-item" data-page="kelas" data-roles="SUPER_ADMIN,KEPALA_SEKOLAH,OPERATOR,GURU"><span>▤</span> Kelas & Rombel</button>
+        <button class="nav-item" data-page="presensi" data-roles="SUPER_ADMIN,KEPALA_SEKOLAH,OPERATOR,GURU"><span>✓</span> Presensi</button>
+        <button class="nav-item" data-page="akademik" data-roles="SUPER_ADMIN,KEPALA_SEKOLAH,GURU"><span>▣</span> Akademik & Rapor</button>
+        <button class="nav-item" data-page="keuangan" data-roles="SUPER_ADMIN,KEPALA_SEKOLAH,BENDAHARA"><span>▤</span> Keuangan</button>
+        <button class="nav-item" data-page="ppdb" data-roles="SUPER_ADMIN,KEPALA_SEKOLAH,OPERATOR"><span>＋</span> PPDB</button>
+        <button class="nav-item" data-page="laporan" data-roles="SUPER_ADMIN,KEPALA_SEKOLAH,OPERATOR,BENDAHARA"><span>▥</span> Laporan</button>
+        <span class="nav-label">SISTEM</span>
+        <button class="nav-item" data-page="pengguna" data-roles="SUPER_ADMIN"><span>⚙</span> Manajemen Pengguna</button>
+      </nav>
+      <button id="logoutButton" class="logout">↪ Keluar</button>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="menu-toggle" id="menuToggle" aria-label="Buka menu">☰</button>
+        <div><div class="eyebrow blue">PORTAL SEKOLAH</div><strong id="pageHeading">Dashboard</strong></div>
+        <div class="top-user"><span class="online-dot"></span><span id="topUser">Administrator</span></div>
+      </header>
+      <section class="content">
+        <div id="dashboardPage" class="page">
+          <div class="welcome">
+            <div><p class="eyebrow light">SD DAYA SUSILA • TAHUN AJARAN</p><h1>Dashboard Sekolah</h1><p>Pusat informasi dan pemantauan aktivitas sekolah.</p></div>
+            <div class="welcome-year">2026 / 2027</div>
+          </div>
+          <div class="section-head"><div><h2>Ringkasan Sekolah</h2><p class="muted">Ikhtisar data pendidikan</p></div><span class="date-chip" id="todayDate"></span></div>
+          <div class="stats-grid">
+            <article class="stat-card"><div class="stat-icon blue-bg">♙</div><div><span>Total Siswa</span><strong id="studentCount">—</strong><small>Data dari database</small></div></article>
+            <article class="stat-card"><div class="stat-icon green-bg">♧</div><div><span>Guru & Staf</span><strong id="teacherCount">—</strong><small>Data kepegawaian</small></div></article>
+            <article class="stat-card"><div class="stat-icon orange-bg">▤</div><div><span>Rombongan Belajar</span><strong id="classCount">—</strong><small>Tahun ajaran aktif</small></div></article>
+            <article class="stat-card"><div class="stat-icon purple-bg">✓</div><div><span>Kehadiran Hari Ini</span><strong id="attendanceRate">—</strong><small>Rekap presensi</small></div></article>
+          </div>
+          <div class="dashboard-grid">
+            <article class="panel"><div class="panel-head"><div><h3>Aktivitas Sistem</h3><p class="muted">Informasi terbaru</p></div><span class="pill">Ringkasan</span></div><div id="activityList" class="activity-list"><div class="empty-state">Hubungkan database untuk menampilkan aktivitas sekolah.</div></div></article>
+            <article class="panel quick-panel"><div class="panel-head"><div><h3>Akses Cepat</h3><p class="muted">Menu sesuai hak akses</p></div></div><div class="quick-grid"><button data-page="siswa">＋<span>Data Siswa</span></button><button data-page="presensi">✓<span>Presensi</span></button><button data-page="akademik">▣<span>Akademik</span></button><button data-page="laporan">▥<span>Laporan</span></button></div></article>
+          </div>
+          <div class="notice"><strong>Informasi pengembangan</strong><p>Versi awal SIS-DAYA SUSILA. Modul akan diaktifkan bertahap setelah database dan hak akses terhubung.</p></div>
+        </div>
+        <div id="modulePage" class="page hidden">
+          <div class="module-header"><p class="eyebrow blue">SIS-DAYA SUSILA</p><h1 id="moduleTitle">Modul</h1><p id="moduleDescription" class="muted"></p></div>
+          <div class="panel module-placeholder"><div class="placeholder-icon">✦</div><h2>Modul dalam tahap pengembangan</h2><p class="muted">Struktur navigasi dan hak akses sudah disiapkan. Fitur dan formulir akan dibangun pada tahap berikutnya.</p><button class="btn secondary" data-page="dashboard">Kembali ke Dashboard</button></div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="assets/config.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
