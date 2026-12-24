@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#123b70">
   <title>SIS-DAYA SUSILA | Sistem Informasi Sekolah</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
   <div id="loginView" class="login-shell">
@@ -68,7 +68,7 @@
       <header class="topbar">
         <button class="menu-toggle" id="menuToggle" aria-label="Buka menu">☰</button>
         <div><div class="eyebrow blue">PORTAL SEKOLAH</div><strong id="pageHeading">Dashboard</strong></div>
-        <div class="top-user"><span class="online-dot"></span><span id="topUser">Administrator</span></div>
+        <div class="top-user"><span class="online-dot"></span><span id="topUser">Administrator</span><span class="top-role" id="topRole">Super Admin</span></div>
       </header>
       <section class="content">
         <div id="dashboardPage" class="page">
@@ -91,12 +91,12 @@
         </div>
         <div id="modulePage" class="page hidden">
           <div class="module-header"><p class="eyebrow blue">SIS-DAYA SUSILA</p><h1 id="moduleTitle">Modul</h1><p id="moduleDescription" class="muted"></p></div>
-          <div class="panel module-placeholder"><div class="placeholder-icon">✦</div><h2>Modul dalam tahap pengembangan</h2><p class="muted">Struktur navigasi dan hak akses sudah disiapkan. Fitur dan formulir akan dibangun pada tahap berikutnya.</p><button class="btn secondary" data-page="dashboard">Kembali ke Dashboard</button></div>
+          <div id="moduleContent"></div>
         </div>
       </section>
     </main>
   </div>
-  <script src="config.js"></script>
-  <script src="app.js"></script>
+  <script src="assets/config.js"></script>
+  <script src="assets/app.js"></script>
 </body>
 </html>
